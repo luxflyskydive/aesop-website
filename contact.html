@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stores &amp; Contact — Aesop</title>
+  <meta name="description" content="Find an Aesop store near you, or get in touch with our team.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f0ebe2;--surface:#e8e2d6;--dark:#1a1916;--text:#1a1916;--muted:#6b6760;--warm:#b89a5e;--white:#faf8f4;--font-d:'Cormorant Garamond',serif;--font-b:'Lato',sans-serif;--max-w:1180px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-weight:300;line-height:1.8;overflow-x:hidden}
+    img{display:block;max-width:100%;object-fit:cover}a{text-decoration:none;color:inherit}
+    nav{position:sticky;top:0;z-index:100;background:var(--bg);padding:1.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(26,25,22,.1);transition:background .3s,box-shadow .3s}
+    nav.scrolled{background:rgba(240,235,226,.96);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(26,25,22,.07)}
+    .nav-logo{font-family:var(--font-d);font-size:1.5rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase}
+    .nav-links{display:flex;gap:2.5rem;list-style:none}.nav-links a{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .2s}.nav-links a:hover{color:var(--text)}
+    .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+    .nav-toggle span{display:block;width:22px;height:1px;background:var(--text);transition:all .3s}
+    .nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}.nav-toggle.open span:nth-child(2){opacity:0}.nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+    .page-hero{padding:7rem 2.5rem 5rem;background:var(--dark);color:var(--white)}
+    .page-hero-inner{max-width:var(--max-w);margin:0 auto}
+    .page-label{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,248,244,.4);margin-bottom:1rem}
+    .page-title{font-family:var(--font-d);font-size:clamp(2.5rem,5vw,5rem);font-weight:300;font-style:italic;line-height:1.1}
+    .stores-section{padding:7rem 2.5rem}
+    .stores-inner{max-width:var(--max-w);margin:0 auto}
+    .sec-label{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+    .sec-title{font-family:var(--font-d);font-size:clamp(1.9rem,3vw,2.8rem);font-weight:300;font-style:italic;margin-bottom:3rem}
+    .store-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:4rem}
+    .store-card{padding:2rem;background:var(--surface);border-top:2px solid var(--warm);transition:box-shadow .25s}
+    .store-card:hover{box-shadow:0 6px 28px rgba(26,25,22,.08)}
+    .store-city{font-family:var(--font-d);font-size:1.4rem;font-weight:400;font-style:italic;margin-bottom:.5rem}
+    .store-addr{font-size:.82rem;color:var(--muted);line-height:1.85;margin-bottom:.8rem}
+    .store-hours{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+    .store-link{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(26,25,22,.3);padding-bottom:1px;transition:border-color .2s}
+    .store-link:hover{border-color:var(--text)}
+    .contact-section{padding:7rem 2.5rem;background:var(--surface);clip-path:polygon(0 3%, 100% 0, 100% 97%, 0 100%)}
+    .contact-inner{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem}
+    .contact-info .label{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+    .contact-info h2{font-family:var(--font-d);font-size:clamp(1.9rem,3vw,2.8rem);font-weight:300;font-style:italic;margin-bottom:1.5rem}
+    .contact-info p{font-size:.88rem;color:var(--muted);line-height:2;margin-bottom:2rem}
+    .contact-detail{display:flex;flex-direction:column;gap:1.2rem}
+    .cd-item{display:flex;gap:1rem;align-items:flex-start}
+    .cd-key{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);min-width:70px;padding-top:.15rem}
+    .cd-val{font-size:.88rem;line-height:1.7}
+    form{display:flex;flex-direction:column;gap:1.2rem}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+    .field{display:flex;flex-direction:column;gap:.4rem}
+    .field label{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    .field input,.field textarea,.field select{width:100%;padding:.9rem 1rem;background:var(--bg);border:1px solid rgba(26,25,22,.18);font-family:var(--font-b);font-size:16px;font-weight:300;color:var(--text);outline:none;transition:border-color .2s;-webkit-appearance:none}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:rgba(26,25,22,.5)}
+    .field textarea{resize:vertical;min-height:120px}
+    .btn-submit{align-self:flex-start;padding:.88rem 2.5rem;background:var(--dark);color:var(--white);border:1px solid var(--dark);font-family:var(--font-b);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+    .btn-submit:hover{background:transparent;color:var(--dark)}
+    footer{background:var(--dark);color:rgba(250,248,244,.5);padding:5rem 2.5rem 2.5rem}
+    .ft-inner{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(250,248,244,.08)}
+    .ft-brand{font-family:var(--font-d);font-size:1.5rem;font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin-bottom:1rem}
+    .ft-col h4{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,248,244,.28);margin-bottom:1.2rem}
+    .ft-col a{display:block;font-size:.82rem;margin-bottom:.65rem;transition:color .2s}.ft-col a:hover{color:var(--white)}
+    .ft-btm{max-width:var(--max-w);margin:1.8rem auto 0;display:flex;justify-content:space-between;font-size:.7rem}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){.store-grid{grid-template-columns:1fr 1fr}.contact-inner{grid-template-columns:1fr;gap:3.5rem}.ft-inner{grid-template-columns:1fr 1fr}}
+    @media(max-width:768px){.nav-links{flex-direction:column;position:fixed;top:60px;right:0;bottom:0;width:min(280px,82vw);background:var(--bg);padding:2rem 1.5rem;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:-4px 0 24px rgba(0,0,0,.12);z-index:200;gap:1.5rem}.nav-links.open{transform:translateX(0)}.nav-toggle{display:flex}.form-row{grid-template-columns:1fr}}
+    @media(max-width:600px){.store-grid{grid-template-columns:1fr}.ft-inner{grid-template-columns:1fr}.ft-btm{flex-direction:column;gap:.5rem}}
+  </style>
+</head>
+<body>
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">Aesop</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="products.html">Products</a></li><li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Stores</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="page-label">Visit Us</p>
+    <h1 class="page-title">Stores &amp;<br>Contact</h1>
+  </div>
+</div>
+<section class="stores-section">
+  <div class="stores-inner">
+    <div class="reveal"><p class="sec-label">Locations</p><h2 class="sec-title">Find an Aesop store</h2></div>
+    <div class="store-grid">
+      <div class="store-card reveal">
+        <div class="store-city">Melbourne</div>
+        <div class="store-addr">[CLIENT TO FILL IN — street address]<br>[CLIENT TO FILL IN — suburb, state, postcode]</div>
+        <div class="store-hours">Mon–Sat [CLIENT TO FILL IN] · Sun [CLIENT TO FILL IN]</div>
+        <a href="#" class="store-link">Get Directions</a>
+      </div>
+      <div class="store-card reveal">
+        <div class="store-city">[CLIENT TO FILL IN — City]</div>
+        <div class="store-addr">[CLIENT TO FILL IN — street address]<br>[CLIENT TO FILL IN — city, country]</div>
+        <div class="store-hours">Mon–Sat [CLIENT TO FILL IN] · Sun [CLIENT TO FILL IN]</div>
+        <a href="#" class="store-link">Get Directions</a>
+      </div>
+      <div class="store-card reveal">
+        <div class="store-city">[CLIENT TO FILL IN — City]</div>
+        <div class="store-addr">[CLIENT TO FILL IN — street address]<br>[CLIENT TO FILL IN — city, country]</div>
+        <div class="store-hours">Mon–Sat [CLIENT TO FILL IN] · Sun [CLIENT TO FILL IN]</div>
+        <a href="#" class="store-link">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="contact-section" id="contact-form">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <p class="label">Get in Touch</p>
+      <h2>We'd love to hear from you</h2>
+      <p>Our team is available to assist with product questions, skin concerns, store inquiries, and corporate matters. You can also use our chatbot for immediate product discovery support.</p>
+      <div class="contact-detail">
+        <div class="cd-item"><span class="cd-key">Email</span><span class="cd-val">[CLIENT TO FILL IN — contact email]</span></div>
+        <div class="cd-item"><span class="cd-key">Phone</span><span class="cd-val">[CLIENT TO FILL IN — phone number]</span></div>
+        <div class="cd-item"><span class="cd-key">Hours</span><span class="cd-val">[CLIENT TO FILL IN — customer service hours]</span></div>
+        <div class="cd-item"><span class="cd-key">Post</span><span class="cd-val">[CLIENT TO FILL IN — mailing address]</span></div>
+      </div>
+    </div>
+    <form class="reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="field"><label for="fname">First name</label><input type="text" id="fname" name="fname" required></div>
+        <div class="field"><label for="lname">Last name</label><input type="text" id="lname" name="lname" required></div>
+      </div>
+      <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" required></div>
+      <div class="field">
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject">
+          <option value="">Select a topic</option>
+          <option>Product inquiry</option>
+          <option>Skin care advice</option>
+          <option>Store information</option>
+          <option>Order support</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+      <button type="submit" class="btn-submit">Send Message</button>
+      <p id="form-msg" style="font-size:.82rem;color:var(--muted);display:none;margin-top:.5rem"></p>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="ft-inner">
+    <div><div class="ft-brand">Aesop</div><p style="font-size:.82rem;line-height:1.95;max-width:28ch">Luxury skincare formulated with the finest ingredients, born in Melbourne.</p></div>
+    <div class="ft-col"><h4>Products</h4><a href="products.html">Skin Care</a><a href="products.html">Body Care</a><a href="products.html">Hair Care</a></div>
+    <div class="ft-col"><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Stores</a></div>
+    <div class="ft-col"><h4>Contact</h4><a href="contact.html">Find a Store</a><a href="contact.html">Get in Touch</a></div>
+  </div>
+  <div class="ft-btm"><span>© 2026 Aesop. All rights reserved.</span><span>Privacy Policy · Terms</span></div>
+</footer>
+<script>
+  const nav=document.getElementById('mainNav');window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+  const tog=document.getElementById('navToggle'),lnk=document.getElementById('navLinks');
+  if(tog&&lnk){tog.addEventListener('click',()=>{tog.classList.toggle('open');lnk.classList.toggle('open')});lnk.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{tog.classList.remove('open');lnk.classList.remove('open')}));document.addEventListener('click',e=>{if(!tog.contains(e.target)&&!lnk.contains(e.target)){tog.classList.remove('open');lnk.classList.remove('open')}})}
+  const obs=new IntersectionObserver(ee=>ee.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  function handleSubmit(e){e.preventDefault();const msg=document.getElementById('form-msg');msg.textContent='Thank you — your message has been received. Our team will be in touch shortly.';msg.style.display='block';e.target.reset()}
+</script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

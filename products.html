@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Aesop</title>
+  <meta name="description" content="Discover Aesop's range of luxury skincare for skin, body and hair. Find the right formulation for your skin type.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f0ebe2;--surface:#e8e2d6;--dark:#1a1916;--text:#1a1916;--muted:#6b6760;--warm:#b89a5e;--white:#faf8f4;--font-d:'Cormorant Garamond',serif;--font-b:'Lato',sans-serif;--max-w:1180px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-weight:300;line-height:1.8;overflow-x:hidden}
+    img{display:block;max-width:100%;object-fit:cover}a{text-decoration:none;color:inherit}
+    nav{position:sticky;top:0;z-index:100;background:var(--bg);padding:1.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(26,25,22,.1);transition:background .3s,box-shadow .3s}
+    nav.scrolled{background:rgba(240,235,226,.96);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(26,25,22,.07)}
+    .nav-logo{font-family:var(--font-d);font-size:1.5rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase}
+    .nav-links{display:flex;gap:2.5rem;list-style:none}
+    .nav-links a{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+    .nav-links a:hover{color:var(--text)}
+    .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+    .nav-toggle span{display:block;width:22px;height:1px;background:var(--text);transition:all .3s}
+    .nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}.nav-toggle.open span:nth-child(2){opacity:0}.nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+    .page-hero{padding:7rem 2.5rem 5rem;background:var(--dark);color:var(--white)}
+    .page-hero-inner{max-width:var(--max-w);margin:0 auto}
+    .page-label{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,248,244,.4);margin-bottom:1rem}
+    .page-title{font-family:var(--font-d);font-size:clamp(2.5rem,5vw,5rem);font-weight:300;font-style:italic;line-height:1.1}
+    .page-sub{margin-top:1.5rem;font-size:.9rem;color:rgba(250,248,244,.6);max-width:50ch;line-height:1.9}
+    .skin-finder{background:var(--surface);padding:5rem 2.5rem}
+    .sf-inner{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+    .sf-label{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+    .sf-title{font-family:var(--font-d);font-size:clamp(1.9rem,3vw,2.8rem);font-weight:300;font-style:italic;line-height:1.2;margin-bottom:1.5rem}
+    .sf-text{font-size:.88rem;color:var(--muted);line-height:2;margin-bottom:2rem}
+    .skin-types{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+    .skin-pill{padding:.5rem 1.2rem;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(26,25,22,.25);cursor:pointer;transition:all .2s;background:transparent}
+    .skin-pill:hover,.skin-pill.active{background:var(--dark);color:var(--white);border-color:var(--dark)}
+    .sf-result{font-size:.85rem;color:var(--muted);line-height:1.95;padding:1.5rem;background:var(--bg);border-left:2px solid var(--warm);display:none}
+    .sf-result.show{display:block}
+    .products-section{padding:6rem 2.5rem}
+    .prod-inner{max-width:var(--max-w);margin:0 auto}
+    .cat-header{display:flex;align-items:baseline;gap:2rem;margin-bottom:3rem;padding-bottom:1rem;border-bottom:1px solid rgba(26,25,22,.12)}
+    .cat-title{font-family:var(--font-d);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:300;font-style:italic}
+    .cat-count{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-bottom:5rem}
+    .prod-card{background:var(--surface);overflow:hidden;transition:box-shadow .3s}
+    .prod-card:hover{box-shadow:0 8px 32px rgba(26,25,22,.1)}
+    .prod-card:hover .prod-img{transform:scale(1.03)}
+    .prod-img-wrap{overflow:hidden;height:280px}
+    .prod-img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+    .prod-info{padding:1.5rem 1.5rem 2rem}
+    .prod-name{font-family:var(--font-d);font-size:1.25rem;font-weight:400;margin-bottom:.4rem}
+    .prod-desc{font-size:.8rem;color:var(--muted);line-height:1.85;margin-bottom:1rem}
+    .prod-meta{display:flex;justify-content:space-between;align-items:center}
+    .prod-price{font-size:.82rem;letter-spacing:.08em}
+    .prod-cta{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;padding:.5rem 1rem;border:1px solid rgba(26,25,22,.3);transition:all .2s}
+    .prod-cta:hover{background:var(--dark);color:var(--white);border-color:var(--dark)}
+    footer{background:var(--dark);color:rgba(250,248,244,.5);padding:5rem 2.5rem 2.5rem}
+    .ft-inner{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(250,248,244,.08)}
+    .ft-brand{font-family:var(--font-d);font-size:1.5rem;font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin-bottom:1rem}
+    .ft-col h4{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,248,244,.28);margin-bottom:1.2rem}
+    .ft-col a{display:block;font-size:.82rem;margin-bottom:.65rem;transition:color .2s}.ft-col a:hover{color:var(--white)}
+    .ft-btm{max-width:var(--max-w);margin:1.8rem auto 0;display:flex;justify-content:space-between;font-size:.7rem}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){.sf-inner{grid-template-columns:1fr;gap:2.5rem}.prod-grid{grid-template-columns:1fr 1fr}.ft-inner{grid-template-columns:1fr 1fr}}
+    @media(max-width:768px){.nav-links{flex-direction:column;position:fixed;top:60px;right:0;bottom:0;width:min(280px,82vw);background:var(--bg);padding:2rem 1.5rem;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:-4px 0 24px rgba(0,0,0,.12);z-index:200;gap:1.5rem}.nav-links.open{transform:translateX(0)}.nav-toggle{display:flex}}
+    @media(max-width:600px){.prod-grid{grid-template-columns:1fr}.ft-inner{grid-template-columns:1fr}.ft-btm{flex-direction:column;gap:.5rem}}
+  </style>
+</head>
+<body>
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">Aesop</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="products.html">Products</a></li><li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Stores</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="page-label">Our Range</p>
+    <h1 class="page-title">Products</h1>
+    <p class="page-sub">Carefully formulated for skin, body and hair. Every product selected for efficacy, never for novelty.</p>
+  </div>
+</div>
+<section class="skin-finder">
+  <div class="sf-inner">
+    <div class="reveal">
+      <p class="sf-label">Find Your Match</p>
+      <h2 class="sf-title">What's your skin type?</h2>
+      <p class="sf-text">Our chatbot can help you discover the right products for your specific skin type and concerns. Or select below for a quick guide.</p>
+      <div class="skin-types">
+        <button class="skin-pill" data-type="dry">Dry</button>
+        <button class="skin-pill" data-type="oily">Oily</button>
+        <button class="skin-pill" data-type="combination">Combination</button>
+        <button class="skin-pill" data-type="sensitive">Sensitive</button>
+        <button class="skin-pill" data-type="normal">Normal</button>
+      </div>
+      <div class="sf-result" id="sfResult"></div>
+    </div>
+    <div class="reveal">
+      <img src="https://images.unsplash.com/photo-1611080626919-7cf5a9dbab12?w=700&q=80" alt="Skincare product arrangement" style="width:100%;height:420px;object-fit:cover">
+    </div>
+  </div>
+</section>
+<section class="products-section">
+  <div class="prod-inner">
+    <div class="cat-header reveal"><h2 class="cat-title">Skin Care</h2><span class="cat-count">[CLIENT TO FILL IN] products</span></div>
+    <div class="prod-grid">
+      <div class="prod-card reveal">
+        <div class="prod-img-wrap"><img class="prod-img" src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=600&q=80" alt="[CLIENT TO FILL IN]"></div>
+        <div class="prod-info"><div class="prod-name">[CLIENT TO FILL IN — Product Name]</div><p class="prod-desc">[CLIENT TO FILL IN — brief product description, key ingredients, skin type suitability]</p><div class="prod-meta"><span class="prod-price">[CLIENT TO FILL IN — price]</span><a href="#" class="prod-cta">View</a></div></div>
+      </div>
+      <div class="prod-card reveal">
+        <div class="prod-img-wrap"><img class="prod-img" src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&q=80" alt="[CLIENT TO FILL IN]"></div>
+        <div class="prod-info"><div class="prod-name">[CLIENT TO FILL IN — Product Name]</div><p class="prod-desc">[CLIENT TO FILL IN — brief product description, key ingredients, skin type suitability]</p><div class="prod-meta"><span class="prod-price">[CLIENT TO FILL IN — price]</span><a href="#" class="prod-cta">View</a></div></div>
+      </div>
+      <div class="prod-card reveal">
+        <div class="prod-img-wrap"><img class="prod-img" src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=600&q=80" alt="[CLIENT TO FILL IN]"></div>
+        <div class="prod-info"><div class="prod-name">[CLIENT TO FILL IN — Product Name]</div><p class="prod-desc">[CLIENT TO FILL IN — brief product description, key ingredients, skin type suitability]</p><div class="prod-meta"><span class="prod-price">[CLIENT TO FILL IN — price]</span><a href="#" class="prod-cta">View</a></div></div>
+      </div>
+    </div>
+    <div class="cat-header reveal"><h2 class="cat-title">Body Care</h2><span class="cat-count">[CLIENT TO FILL IN] products</span></div>
+    <div class="prod-grid">
+      <div class="prod-card reveal">
+        <div class="prod-img-wrap"><img class="prod-img" src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600&q=80" alt="[CLIENT TO FILL IN]"></div>
+        <div class="prod-info"><div class="prod-name">[CLIENT TO FILL IN — Product Name]</div><p class="prod-desc">[CLIENT TO FILL IN — product description]</p><div class="prod-meta"><span class="prod-price">[CLIENT TO FILL IN — price]</span><a href="#" class="prod-cta">View</a></div></div>
+      </div>
+      <div class="prod-card reveal">
+        <div class="prod-img-wrap"><img class="prod-img" src="https://images.unsplash.com/photo-1594938298603-c8148c4b4aac?w=600&q=80" alt="[CLIENT TO FILL IN]"></div>
+        <div class="prod-info"><div class="prod-name">[CLIENT TO FILL IN — Product Name]</div><p class="prod-desc">[CLIENT TO FILL IN — product description]</p><div class="prod-meta"><span class="prod-price">[CLIENT TO FILL IN — price]</span><a href="#" class="prod-cta">View</a></div></div>
+      </div>
+      <div class="prod-card reveal">
+        <div class="prod-img-wrap"><img class="prod-img" src="https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=600&q=80" alt="[CLIENT TO FILL IN]"></div>
+        <div class="prod-info"><div class="prod-name">[CLIENT TO FILL IN — Product Name]</div><p class="prod-desc">[CLIENT TO FILL IN — product description]</p><div class="prod-meta"><span class="prod-price">[CLIENT TO FILL IN — price]</span><a href="#" class="prod-cta">View</a></div></div>
+      </div>
+    </div>
+    <div class="cat-header reveal"><h2 class="cat-title">Hair Care</h2><span class="cat-count">[CLIENT TO FILL IN] products</span></div>
+    <div class="prod-grid">
+      <div class="prod-card reveal">
+        <div class="prod-img-wrap"><img class="prod-img" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=80" alt="[CLIENT TO FILL IN]"></div>
+        <div class="prod-info"><div class="prod-name">[CLIENT TO FILL IN — Product Name]</div><p class="prod-desc">[CLIENT TO FILL IN — product description]</p><div class="prod-meta"><span class="prod-price">[CLIENT TO FILL IN — price]</span><a href="#" class="prod-cta">View</a></div></div>
+      </div>
+      <div class="prod-card reveal">
+        <div class="prod-img-wrap"><img class="prod-img" src="https://images.unsplash.com/photo-1526045612212-70caf35c14df?w=600&q=80" alt="[CLIENT TO FILL IN]"></div>
+        <div class="prod-info"><div class="prod-name">[CLIENT TO FILL IN — Product Name]</div><p class="prod-desc">[CLIENT TO FILL IN — product description]</p><div class="prod-meta"><span class="prod-price">[CLIENT TO FILL IN — price]</span><a href="#" class="prod-cta">View</a></div></div>
+      </div>
+      <div class="prod-card reveal">
+        <div class="prod-img-wrap"><img class="prod-img" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="[CLIENT TO FILL IN]"></div>
+        <div class="prod-info"><div class="prod-name">[CLIENT TO FILL IN — Product Name]</div><p class="prod-desc">[CLIENT TO FILL IN — product description]</p><div class="prod-meta"><span class="prod-price">[CLIENT TO FILL IN — price]</span><a href="#" class="prod-cta">View</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="ft-inner">
+    <div><div class="ft-brand">Aesop</div><p style="font-size:.82rem;line-height:1.95;max-width:28ch">Luxury skincare formulated with the finest ingredients, born in Melbourne.</p></div>
+    <div class="ft-col"><h4>Products</h4><a href="products.html">Skin Care</a><a href="products.html">Body Care</a><a href="products.html">Hair Care</a></div>
+    <div class="ft-col"><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Stores</a></div>
+    <div class="ft-col"><h4>Contact</h4><a href="contact.html">Find a Store</a><a href="contact.html">Get in Touch</a></div>
+  </div>
+  <div class="ft-btm"><span>© 2026 Aesop. All rights reserved.</span><span>Privacy Policy · Terms</span></div>
+</footer>
+<script>
+  const nav=document.getElementById('mainNav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+  const tog=document.getElementById('navToggle'),lnk=document.getElementById('navLinks');
+  if(tog&&lnk){tog.addEventListener('click',()=>{tog.classList.toggle('open');lnk.classList.toggle('open')});lnk.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{tog.classList.remove('open');lnk.classList.remove('open')}));document.addEventListener('click',e=>{if(!tog.contains(e.target)&&!lnk.contains(e.target)){tog.classList.remove('open');lnk.classList.remove('open')}})}
+  const obs=new IntersectionObserver(ee=>ee.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  const tips={dry:'For **dry skin**: Look for rich, emollient formulations with ingredients like shea, squalane, and hyaluronic acid. Your skin benefits from heavier moisturisers and gentle, non-stripping cleansers. Ask the chatbot for specific product recommendations.',oily:'For **oily skin**: Lightweight, oil-free formulations work best. Look for ingredients like niacinamide, salicylic acid, and clay. A balancing cleanser and lightweight moisturiser are key. Ask the chatbot for tailored recommendations.',combination:'For **combination skin**: You need a balanced approach — lightweight hydration for oily zones, richer care for dry areas. Multi-tasking formulations and targeted treatments work well. Ask the chatbot for specific advice.',sensitive:'For **sensitive skin**: Fragrance-free, minimal ingredient formulations are your best friends. Look for calming ingredients like aloe, oat, and calendula. Patch-test new products and avoid harsh actives. Ask the chatbot for gentle product options.',normal:'For **normal skin**: Your skin is balanced — focus on maintaining that with a simple, consistent routine. A gentle cleanser, antioxidant serum, and SPF moisturiser cover most needs. Ask the chatbot for personalised suggestions.'};
+  document.querySelectorAll('.skin-pill').forEach(pill=>{pill.addEventListener('click',()=>{document.querySelectorAll('.skin-pill').forEach(p=>p.classList.remove('active'));pill.classList.add('active');const res=document.getElementById('sfResult');res.innerHTML=tips[pill.dataset.type]||'';res.classList.add('show')})});
+</script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

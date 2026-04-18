@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aesop — Skin, Hair &amp; Body</title>
+  <meta name="description" content="Aesop is a Melbourne-born luxury skincare brand. Discover formulations of the finest quality for skin, hair and body.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f0ebe2;--surface:#e8e2d6;--dark:#1a1916;--dark2:#2d2b27;--text:#1a1916;--muted:#6b6760;--accent:#5a6b52;--warm:#b89a5e;--white:#faf8f4;--font-d:'Cormorant Garamond',serif;--font-b:'Lato',sans-serif;--max-w:1180px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-weight:300;line-height:1.8;overflow-x:hidden}
+    img{display:block;max-width:100%;height:auto;object-fit:cover}
+    a{text-decoration:none;color:inherit}
+    nav{position:sticky;top:0;z-index:100;background:var(--bg);padding:1.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(26,25,22,.1);transition:background .3s,box-shadow .3s}
+    nav.scrolled{background:rgba(240,235,226,.96);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(26,25,22,.07)}
+    .nav-logo{font-family:var(--font-d);font-size:1.5rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase}
+    .nav-links{display:flex;gap:2.5rem;list-style:none}
+    .nav-links a{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+    .nav-links a:hover{color:var(--text)}
+    .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+    .nav-toggle span{display:block;width:22px;height:1px;background:var(--text);transition:all .3s}
+    .nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+    .nav-toggle.open span:nth-child(2){opacity:0}
+    .nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+    .hero{min-height:95vh;display:grid;grid-template-columns:1fr 1.1fr;overflow:hidden}
+    .hero-text{display:flex;flex-direction:column;justify-content:flex-end;padding:6rem 4rem 5rem 6rem;background:var(--dark);color:var(--white)}
+    .hero-eyebrow{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(250,248,244,.45);margin-bottom:1.5rem}
+    .hero-hl{font-family:var(--font-d);font-size:clamp(3rem,5.5vw,6rem);font-weight:300;line-height:1.05;font-style:italic;margin-bottom:2rem}
+    .hero-sub{font-size:.85rem;line-height:2;color:rgba(250,248,244,.6);max-width:36ch;margin-bottom:3rem}
+    .hero-img{overflow:hidden}
+    .hero-img img{width:100%;height:100%;object-fit:cover}
+    .btn{display:inline-block;padding:.88rem 2.2rem;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .25s;border:1px solid transparent}
+    .btn-light{background:var(--white);color:var(--dark);border-color:var(--white)}
+    .btn-light:hover{background:transparent;color:var(--white)}
+    .btn-dark{background:var(--dark);color:var(--white);border-color:var(--dark)}
+    .btn-dark:hover{background:transparent;color:var(--dark)}
+    .btn-outline{background:transparent;color:var(--text);border-color:rgba(26,25,22,.3)}
+    .btn-outline:hover{background:var(--dark);color:var(--white);border-color:var(--dark)}
+    .marquee-strip{overflow:hidden;background:var(--dark);padding:.7rem 0}
+    .marquee-track{display:flex;gap:3.5rem;animation:marquee 34s linear infinite;white-space:nowrap}
+    .marquee-track span{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,248,244,.4)}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .phil{padding:8rem 2rem;max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:6rem;align-items:center}
+    .phil-label{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+    .phil-title{font-family:var(--font-d);font-size:clamp(1.9rem,3.2vw,3rem);font-weight:300;line-height:1.2;font-style:italic;margin-bottom:2rem}
+    .phil-text{font-size:.88rem;color:var(--muted);line-height:2}
+    .phil-img-wrap{position:relative}
+    .phil-img-wrap img{width:100%;height:540px;object-fit:cover}
+    .phil-caption{position:absolute;bottom:-1.8rem;right:-1.8rem;background:var(--warm);color:var(--white);padding:1.3rem 1.8rem;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;max-width:190px;line-height:1.75}
+    .cats{padding:8rem 2rem 9rem;background:var(--surface);clip-path:polygon(0 4%, 100% 0, 100% 96%, 0 100%)}
+    .cats-inner{max-width:var(--max-w);margin:0 auto}
+    .sec-hdr{text-align:center;margin-bottom:4rem}
+    .sec-label{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+    .sec-title{font-family:var(--font-d);font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:300;font-style:italic}
+    .cat-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:2px}
+    .cat-card{position:relative;overflow:hidden;cursor:pointer}
+    .cat-card img{width:100%;height:430px;object-fit:cover;transition:transform .7s ease}
+    .cat-card:hover img{transform:scale(1.04)}
+    .cat-overlay{position:absolute;bottom:0;left:0;right:0;padding:2rem 1.8rem;background:linear-gradient(to top,rgba(26,25,22,.8),transparent);color:var(--white)}
+    .cat-name{font-family:var(--font-d);font-size:1.9rem;font-weight:300;font-style:italic;margin-bottom:.25rem}
+    .cat-sub{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,248,244,.6)}
+    .vals{padding:6rem 2rem;max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+    .val{border-top:1px solid rgba(26,25,22,.12);padding-top:1.6rem}
+    .val-num{font-family:var(--font-d);font-size:3rem;font-weight:300;color:var(--warm);margin-bottom:.5rem}
+    .val-title{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.8rem}
+    .val-text{font-size:.85rem;color:var(--muted);line-height:1.9}
+    footer{background:var(--dark);color:rgba(250,248,244,.5);padding:5rem 2.5rem 2.5rem}
+    .ft-inner{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(250,248,244,.08)}
+    .ft-brand{font-family:var(--font-d);font-size:1.5rem;font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin-bottom:1rem}
+    .ft-tagline{font-size:.82rem;line-height:1.95;max-width:28ch}
+    .ft-col h4{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,248,244,.28);margin-bottom:1.2rem}
+    .ft-col a{display:block;font-size:.82rem;margin-bottom:.65rem;transition:color .2s}
+    .ft-col a:hover{color:var(--white)}
+    .ft-btm{max-width:var(--max-w);margin:1.8rem auto 0;display:flex;justify-content:space-between;font-size:.7rem}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.hero-img{height:55vw;min-height:280px}.hero-text{padding:4rem 2rem 3rem}.phil{grid-template-columns:1fr;gap:3rem}.phil-caption{right:0}.cat-grid{grid-template-columns:1fr}.cat-card img{height:280px}.ft-inner{grid-template-columns:1fr 1fr}}
+    @media(max-width:768px){.nav-links{flex-direction:column;position:fixed;top:60px;right:0;bottom:0;width:min(280px,82vw);background:var(--bg);padding:2rem 1.5rem;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:-4px 0 24px rgba(0,0,0,.12);z-index:200;gap:1.5rem}.nav-links.open{transform:translateX(0)}.nav-toggle{display:flex}.vals{grid-template-columns:1fr}}
+    @media(max-width:520px){nav{padding:1rem 1.2rem}.hero-text{padding:3rem 1.5rem 2.5rem}.ft-inner{grid-template-columns:1fr}.ft-btm{flex-direction:column;gap:.5rem}}
+  </style>
+</head>
+<body>
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">Aesop</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="products.html">Products</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Stores</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Luxury Skincare · Melbourne</p>
+      <h1 class="hero-hl">Skin,<br>Hair &amp;<br>Body</h1>
+      <p class="hero-sub">Formulations of the finest quality, blending plant-based and laboratory-made ingredients with thoughtful care.</p>
+      <a href="products.html" class="btn btn-light">Explore Products</a>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=900&q=80" alt="Aesop skincare products on marble surface">
+    </div>
+  </section>
+
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>Skin Care</span><span>·</span><span>Body Care</span><span>·</span><span>Hair Care</span><span>·</span><span>Fragrance</span><span>·</span><span>Melbourne Born</span><span>·</span><span>Thoughtful Formulation</span><span>·</span>
+      <span>Skin Care</span><span>·</span><span>Body Care</span><span>·</span><span>Hair Care</span><span>·</span><span>Fragrance</span><span>·</span><span>Melbourne Born</span><span>·</span><span>Thoughtful Formulation</span><span>·</span>
+    </div>
+  </div>
+
+  <section style="padding:0 2rem">
+    <div class="phil">
+      <div class="reveal">
+        <p class="phil-label">Our Philosophy</p>
+        <h2 class="phil-title">A considered approach to skin and selfhood</h2>
+        <p class="phil-text">[CLIENT TO FILL IN — brand philosophy statement. Describe your approach to formulation, your commitment to ingredients, and your founding values.]</p>
+        <br><br>
+        <p class="phil-text">Founded in Melbourne, Aesop has pursued a singular objective: to formulate skin, hair and body care products of the finest quality. Every ingredient is chosen for its efficacy, never for novelty alone.</p>
+        <br><br>
+        <a href="about.html" class="btn btn-outline">Our Story</a>
+      </div>
+      <div class="phil-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=800&q=80" alt="Aesop product detail">
+        <div class="phil-caption">Formulated with care since [CLIENT TO FILL IN]</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cats">
+    <div class="cats-inner">
+      <div class="sec-hdr reveal">
+        <p class="sec-label">Collections</p>
+        <h2 class="sec-title">Explore our range</h2>
+      </div>
+      <div class="cat-grid">
+        <a href="products.html" class="cat-card">
+          <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=900&q=80" alt="Skin care collection">
+          <div class="cat-overlay"><div class="cat-name">Skin</div><div class="cat-sub">Cleanse · Tone · Treat · Hydrate</div></div>
+        </a>
+        <a href="products.html" class="cat-card">
+          <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=800&q=80" alt="Body care collection">
+          <div class="cat-overlay"><div class="cat-name">Body</div><div class="cat-sub">Wash · Scrub · Hydrate</div></div>
+        </a>
+        <a href="products.html" class="cat-card">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80" alt="Hair care collection">
+          <div class="cat-overlay"><div class="cat-name">Hair</div><div class="cat-sub">Cleanse · Condition · Style</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 2rem">
+    <div class="vals">
+      <div class="val reveal">
+        <div class="val-num">01</div>
+        <div class="val-title">Efficacy First</div>
+        <p class="val-text">Every ingredient is selected for its proven benefit to skin, hair and body — not for trend or novelty.</p>
+      </div>
+      <div class="val reveal">
+        <div class="val-num">02</div>
+        <div class="val-title">Thoughtful Formulation</div>
+        <p class="val-text">Plant-based and laboratory-made ingredients are blended with equal rigour and respect for both sources.</p>
+      </div>
+      <div class="val reveal">
+        <div class="val-num">03</div>
+        <div class="val-title">Enduring Quality</div>
+        <p class="val-text">Products are designed to last, to be refilled, and to occupy space in your life with lasting purpose.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="ft-inner">
+    <div><div class="ft-brand">Aesop</div><p class="ft-tagline">Luxury skincare formulated with the finest ingredients, born in Melbourne.</p></div>
+    <div class="ft-col"><h4>Products</h4><a href="products.html">Skin Care</a><a href="products.html">Body Care</a><a href="products.html">Hair Care</a></div>
+    <div class="ft-col"><h4>Company</h4><a href="about.html">About Us</a><a href="about.html">Sustainability</a><a href="contact.html">Stores</a></div>
+    <div class="ft-col"><h4>Contact</h4><a href="contact.html">Find a Store</a><a href="contact.html">Get in Touch</a></div>
+  </div>
+  <div class="ft-btm"><span>© 2026 Aesop. All rights reserved.</span><span>Privacy Policy · Terms</span></div>
+</footer>
+<script>
+  const nav=document.getElementById('mainNav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+  const tog=document.getElementById('navToggle'),lnk=document.getElementById('navLinks');
+  if(tog&&lnk){tog.addEventListener('click',()=>{tog.classList.toggle('open');lnk.classList.toggle('open')});lnk.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{tog.classList.remove('open');lnk.classList.remove('open')}));document.addEventListener('click',e=>{if(!tog.contains(e.target)&&!lnk.contains(e.target)){tog.classList.remove('open');lnk.classList.remove('open')}})}
+  const obs=new IntersectionObserver(ee=>ee.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

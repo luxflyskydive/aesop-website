@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Aesop</title>
+  <meta name="description" content="The story behind Aesop — a Melbourne-born luxury skincare brand with a singular commitment to quality formulation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f0ebe2;--surface:#e8e2d6;--dark:#1a1916;--text:#1a1916;--muted:#6b6760;--warm:#b89a5e;--white:#faf8f4;--font-d:'Cormorant Garamond',serif;--font-b:'Lato',sans-serif;--max-w:1180px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-weight:300;line-height:1.8;overflow-x:hidden}
+    img{display:block;max-width:100%;object-fit:cover}a{text-decoration:none;color:inherit}
+    nav{position:sticky;top:0;z-index:100;background:var(--bg);padding:1.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(26,25,22,.1);transition:background .3s,box-shadow .3s}
+    nav.scrolled{background:rgba(240,235,226,.96);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(26,25,22,.07)}
+    .nav-logo{font-family:var(--font-d);font-size:1.5rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase}
+    .nav-links{display:flex;gap:2.5rem;list-style:none}.nav-links a{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .2s}.nav-links a:hover{color:var(--text)}
+    .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+    .nav-toggle span{display:block;width:22px;height:1px;background:var(--text);transition:all .3s}
+    .nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}.nav-toggle.open span:nth-child(2){opacity:0}.nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+    .page-hero{padding:7rem 2.5rem 5rem;background:var(--dark);color:var(--white)}
+    .page-hero-inner{max-width:var(--max-w);margin:0 auto}
+    .page-label{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,248,244,.4);margin-bottom:1rem}
+    .page-title{font-family:var(--font-d);font-size:clamp(2.5rem,5vw,5rem);font-weight:300;font-style:italic;line-height:1.1}
+    .story{padding:8rem 2.5rem;max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:7rem;align-items:start}
+    .story-text .label{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+    .story-text h2{font-family:var(--font-d);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:300;font-style:italic;line-height:1.2;margin-bottom:2rem}
+    .story-text p{font-size:.9rem;color:var(--muted);line-height:2;margin-bottom:1.4rem}
+    .story-img{position:sticky;top:7rem}
+    .story-img img{width:100%;height:560px;object-fit:cover}
+    .story-img-caption{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:1rem;padding-left:.5rem;border-left:2px solid var(--warm)}
+    .values-section{padding:7rem 2.5rem;background:var(--dark);clip-path:polygon(0 3%, 100% 0, 100% 97%, 0 100%);color:var(--white)}
+    .vals-inner{max-width:var(--max-w);margin:0 auto}
+    .vals-hdr{text-align:center;margin-bottom:5rem}
+    .vals-label{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,248,244,.35);margin-bottom:.8rem}
+    .vals-title{font-family:var(--font-d);font-size:clamp(2rem,3.5vw,3rem);font-weight:300;font-style:italic}
+    .vals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+    .val-item{padding:2.5rem 0;border-top:1px solid rgba(250,248,244,.12)}
+    .val-icon{font-family:var(--font-d);font-size:2.8rem;font-weight:300;color:var(--warm);margin-bottom:1rem}
+    .val-name{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,248,244,.5);margin-bottom:.8rem}
+    .val-desc{font-size:.85rem;color:rgba(250,248,244,.55);line-height:1.95}
+    .melbourne{padding:8rem 2.5rem}
+    .mel-inner{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+    .mel-img img{width:100%;height:480px;object-fit:cover}
+    .mel-text .label{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+    .mel-text h2{font-family:var(--font-d);font-size:clamp(1.9rem,3vw,2.8rem);font-weight:300;font-style:italic;line-height:1.2;margin-bottom:1.5rem}
+    .mel-text p{font-size:.88rem;color:var(--muted);line-height:2;margin-bottom:1.2rem}
+    .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(26,25,22,.12)}
+    .stat-val{font-family:var(--font-d);font-size:2.8rem;font-weight:300;color:var(--warm);line-height:1}
+    .stat-label{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.5rem}
+    footer{background:var(--dark);color:rgba(250,248,244,.5);padding:5rem 2.5rem 2.5rem}
+    .ft-inner{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(250,248,244,.08)}
+    .ft-brand{font-family:var(--font-d);font-size:1.5rem;font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin-bottom:1rem}
+    .ft-col h4{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,248,244,.28);margin-bottom:1.2rem}
+    .ft-col a{display:block;font-size:.82rem;margin-bottom:.65rem;transition:color .2s}.ft-col a:hover{color:var(--white)}
+    .ft-btm{max-width:var(--max-w);margin:1.8rem auto 0;display:flex;justify-content:space-between;font-size:.7rem}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){.story{grid-template-columns:1fr;gap:3rem}.story-img{position:static}.vals-grid{grid-template-columns:1fr 1fr}.mel-inner{grid-template-columns:1fr;gap:3rem}.ft-inner{grid-template-columns:1fr 1fr}}
+    @media(max-width:768px){.nav-links{flex-direction:column;position:fixed;top:60px;right:0;bottom:0;width:min(280px,82vw);background:var(--bg);padding:2rem 1.5rem;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:-4px 0 24px rgba(0,0,0,.12);z-index:200;gap:1.5rem}.nav-links.open{transform:translateX(0)}.nav-toggle{display:flex}.vals-grid{grid-template-columns:1fr}.stat-row{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.ft-inner{grid-template-columns:1fr}.ft-btm{flex-direction:column;gap:.5rem}}
+  </style>
+</head>
+<body>
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">Aesop</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="products.html">Products</a></li><li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Stores</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="page-label">Our Story</p>
+    <h1 class="page-title">About Aesop</h1>
+  </div>
+</div>
+<section style="padding:0 2.5rem">
+  <div class="story">
+    <div class="story-text reveal">
+      <p class="label">Origins</p>
+      <h2>Born in Melbourne, made for the world</h2>
+      <p>[CLIENT TO FILL IN — founding story. When was Aesop founded? Who founded it? What was the original vision?]</p>
+      <p>From its origins in Melbourne, Aesop has always pursued a singular objective: to formulate skin, hair and body care products of the finest quality. This commitment has never wavered.</p>
+      <p>[CLIENT TO FILL IN — how has the brand grown? Key milestones? Philosophy evolution?]</p>
+      <p style="margin-top:2rem;font-size:.88rem;color:var(--muted);line-height:2">Every formulation is the result of rigorous research and a refusal to compromise. Ingredients — whether plant-derived or laboratory-made — are selected for their proven efficacy and treated with equal respect.</p>
+    </div>
+    <div class="story-img reveal">
+      <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=80" alt="Melbourne cityscape — birthplace of Aesop">
+      <p class="story-img-caption">Melbourne, Australia — where it began</p>
+    </div>
+  </div>
+</section>
+<section class="values-section">
+  <div class="vals-inner">
+    <div class="vals-hdr reveal">
+      <p class="vals-label">What We Stand For</p>
+      <h2 class="vals-title">Principles that guide every decision</h2>
+    </div>
+    <div class="vals-grid">
+      <div class="val-item reveal"><div class="val-icon">I</div><div class="val-name">Ingredient Integrity</div><p class="val-desc">Every component is chosen for its contribution to the formulation — nothing superfluous, nothing harmful.</p></div>
+      <div class="val-item reveal"><div class="val-icon">II</div><div class="val-name">Rigorous Research</div><p class="val-desc">Our formulations draw on a deep body of scientific knowledge combined with respect for botanical tradition.</p></div>
+      <div class="val-item reveal"><div class="val-icon">III</div><div class="val-name">Considered Packaging</div><p class="val-desc">[CLIENT TO FILL IN — sustainability / packaging philosophy. Refillable? Recycled materials? Commitments made?]</p></div>
+    </div>
+  </div>
+</section>
+<section style="padding:0 2.5rem">
+  <div class="melbourne">
+    <div class="mel-inner">
+      <div class="mel-img reveal">
+        <img src="https://images.unsplash.com/photo-1545044846-351ba102b6d5?w=700&q=80" alt="Aesop store interior">
+      </div>
+      <div class="mel-text reveal">
+        <p class="label">Our Presence</p>
+        <h2>Stores designed as spaces to inhabit</h2>
+        <p>Each Aesop store is conceived as a unique environment — designed in collaboration with local architects and artists to reflect the character of its neighbourhood.</p>
+        <p>[CLIENT TO FILL IN — number of stores globally? Key cities? Any notable store design mentions?]</p>
+        <div class="stat-row">
+          <div><div class="stat-val">[CLIENT]</div><div class="stat-label">Countries</div></div>
+          <div><div class="stat-val">[CLIENT]</div><div class="stat-label">Stores worldwide</div></div>
+          <div><div class="stat-val">[CLIENT]</div><div class="stat-label">Years of craft</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="ft-inner">
+    <div><div class="ft-brand">Aesop</div><p style="font-size:.82rem;line-height:1.95;max-width:28ch">Luxury skincare formulated with the finest ingredients, born in Melbourne.</p></div>
+    <div class="ft-col"><h4>Products</h4><a href="products.html">Skin Care</a><a href="products.html">Body Care</a><a href="products.html">Hair Care</a></div>
+    <div class="ft-col"><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Stores</a></div>
+    <div class="ft-col"><h4>Contact</h4><a href="contact.html">Find a Store</a><a href="contact.html">Get in Touch</a></div>
+  </div>
+  <div class="ft-btm"><span>© 2026 Aesop. All rights reserved.</span><span>Privacy Policy · Terms</span></div>
+</footer>
+<script>
+  const nav=document.getElementById('mainNav');window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+  const tog=document.getElementById('navToggle'),lnk=document.getElementById('navLinks');
+  if(tog&&lnk){tog.addEventListener('click',()=>{tog.classList.toggle('open');lnk.classList.toggle('open')});lnk.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{tog.classList.remove('open');lnk.classList.remove('open')}));document.addEventListener('click',e=>{if(!tog.contains(e.target)&&!lnk.contains(e.target)){tog.classList.remove('open');lnk.classList.remove('open')}})}
+  const obs=new IntersectionObserver(ee=>ee.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>
