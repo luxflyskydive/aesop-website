@@ -269,9 +269,12 @@
       msgs.scrollTop = msgs.scrollHeight;
       return t;
     }
+    let lastSent = 0;
     function send() {
+      if (Date.now() - lastSent < 1000) return;
       const raw = input.value.trim();
       if (!raw) return;
+      lastSent = Date.now();
       addMsg(raw, 'user');
       input.value = '';
       input.style.height = 'auto';
